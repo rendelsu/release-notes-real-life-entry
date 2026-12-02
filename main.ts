@@ -9,5 +9,6 @@ if (entryLine.length > 160) {
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+process.umask(0o022);
 mkdirSync(outputDir, { recursive: true, mode: 0o755 });
 writeFileSync(join(outputDir, "entry.txt"), entryLine + "\n", "utf8");
